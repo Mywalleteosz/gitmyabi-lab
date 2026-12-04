@@ -1,57 +1,47 @@
-# Sample Hardhat 3 Project (`node:test` and `viem`)
+# gitmyabi-lab
 
-This project showcases a Hardhat 3 project using the native Node.js test runner (`node:test`) and the `viem` library for Ethereum interactions.
+Hardhat 3 lab for Solidity contracts and generated `viem` clients.
 
-To learn more about Hardhat 3, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3](https://hardhat.org/hardhat3-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+## Contracts
 
-## Project Overview
+| Contract | Description |
+| --- | --- |
+| `Counter` | Counter with `inc` / `incBy` and an `Increment` event |
+| `SimpleStorage` | Stores and returns a single `uint256` |
+| `OwnerVault` | Owner-only vault for ETH, ERC-20, ERC-721 and ERC-1155 assets |
 
-This example project includes:
+> These contracts are for learning and experiments. They have not been audited.
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using [`node:test`](https://nodejs.org/api/test.html), the new Node.js native test runner, and [`viem`](https://viem.sh/).
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+## Stack
 
-## Usage
+Solidity 0.8.38, Hardhat 3, TypeScript, viem, `node:test`, Hardhat Ignition, GitMyABI.
 
-### Running Tests
-
-To run all the tests in the project, execute the following command:
-
-```shell
-npx hardhat test
-```
-
-You can also selectively run the Solidity or `node:test` tests:
+## Getting started
 
 ```shell
-npx hardhat test solidity
-npx hardhat test nodejs
+npm install
+npm test
 ```
 
-### Make a deployment to Sepolia
+The `@gitmyabi` scope is installed from `https://npm.gitmyabi.com/` (see `.npmrc`).
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+## Tests
 
-To run the deployment to a local chain:
+- `test/Counter.ts`: events and state
+- `test/SimpleStorage.ts`: read and write
+- `test/GitMyABI.ts`: calls a contract through the generated client
+
+`OwnerVault` has no tests yet.
+
+## Deployment
 
 ```shell
 npx hardhat ignition deploy ignition/modules/Counter.ts
-```
-
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
-
-After setting the variable, you can run the deployment with the Sepolia network:
-
-```shell
 npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
 ```
+
+Sepolia needs the `SEPOLIA_RPC_URL` and `SEPOLIA_PRIVATE_KEY` configuration variables
+(`npx hardhat keystore set <NAME>`).
+
+Before deploying `OwnerVault`, replace the `OWNER` address in
+`ignition/modules/OwnerVault.ts` with your own.
